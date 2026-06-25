@@ -3,35 +3,183 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My First Website</title>
+    <title>Flower University</title>
     <style>
+        /* အခြေခံ စတိုင်များ (Basic Styles) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            text-align: center;
-            background-color: #eef2f3;
+            background-color: #fcf9f2; /* နွေးထွေးသော နောက်ခံအရောင် */
             color: #333;
-            padding-top: 100px;
+            overflow-x: hidden; /* ဘေးတိုက်ရွေ့လျားမှုကို ပိတ်ထားရန် */
         }
-        .container {
+
+        /* မျက်နှာစာ ဧရိယာ (Hero Section) */
+        .hero {
+            height: 100vh;
+            /* နောက်ခံ ပန်းခင်းပုံ ထည့်သွင်းခြင်း */
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                        url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+        .hero p {
+            font-size: 1.5rem;
+            font-style: italic;
+        }
+
+        /* အကြောင်းအရာ ဧရိယာများ (Content Sections) */
+        .section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: auto;
+            text-align: center;
+        }
+        .section h2 {
+            font-size: 2.5rem;
+            color: #d84b6b; /* ပန်းရောင်ရင့်ရင့် */
+            margin-bottom: 15px;
+        }
+        .section p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        /* ကတ်များ စီစဉ်ခြင်း (Grid Layout for Cards) */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* ကတ်ဒီဇိုင်း (Card Design) */
+        .card {
             background: white;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            display: inline-block;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
         }
-        h1 {
-            color: #24292e;
+        .card:hover {
+            transform: translateY(-10px); /* Mouse တင်လျှင် အနည်းငယ် ပင့်တက်သွားစေရန် */
         }
-        p {
-            font-size: 18px;
-            color: #586069;
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        .card-content {
+            padding: 25px;
+        }
+        .card-content h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        /* Scroll လုပ်မှ ပေါ်လာမည့် Animation (Fade-in Animation) */
+        .fade-in {
+            opacity: 0; /* ပုံမှန်ဆိုလျှင် ဖျောက်ထားမည် */
+            transform: translateY(50px); /* အောက်ဘက်သို့ နည်းနည်း ဆင်းနေမည် */
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.appear {
+            opacity: 1; /* Scroll ရောက်လာလျှင် ပေါ်လာမည် */
+            transform: translateY(0); /* မူလနေရာသို့ ပြန်ရောက်မည် */
+        }
+
+        /* အောက်ခြေ (Footer) */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>🎉 အောင်မြင်ပါသည်!</h1>
-        <p>ဒါကတော့ GitHub Pages ပေါ်က ကျွန်တော့်ရဲ့ ပထမဆုံး Website ပါ။</p>
+
+    <div class="hero fade-in">
+        <h1>Flower University</h1>
+        <p>သဘာဝတရားနှင့် ပညာရေး ပေါင်းဆုံရာ</p>
     </div>
+
+    <div class="section">
+        <h2 class="fade-in">ကျွန်ုပ်တို့၏ သင်တန်းများ</h2>
+        <p class="fade-in">လှပသော ပန်းများနှင့်အတူ အေးချမ်းစွာ ပညာသင်ယူနိုင်မည့် နေရာလေးဖြစ်ပါသည်။</p>
+        
+        <div class="grid">
+            <div class="card fade-in">
+                <img src="https://images.unsplash.com/photo-1562690868-60bbe7293e94?auto=format&fit=crop&w=800&q=80" alt="Rose">
+                <div class="card-content">
+                    <h3>နှင်းဆီ ရုက္ခဗေဒ</h3>
+                    <p>နှင်းဆီပန်းများ၏ သဘာဝနှင့် ခေတ်မီ ပြုစုပျိုးထောင်နည်းများ အကြောင်း လေ့လာခြင်း။</p>
+                </div>
+            </div>
+            
+            <div class="card fade-in">
+                <img src="https://images.unsplash.com/photo-1522747776116-64ee055c1103?auto=format&fit=crop&w=800&q=80" alt="Sakura">
+                <div class="card-content">
+                    <h3>ချယ်ရီပန်း အနုပညာ</h3>
+                    <p>ချယ်ရီပန်းများကို အခြေခံထားသော ပန်းချီ၊ ပန်းပုနှင့် အနုပညာဖန်တီးမှုများ။</p>
+                </div>
+            </div>
+            
+            <div class="card fade-in">
+                <img src="https://images.unsplash.com/photo-1470509037663-253afd7f0f51?auto=format&fit=crop&w=800&q=80" alt="Sunflower">
+                <div class="card-content">
+                    <h3>နေကြာပန်း စိုက်ပျိုးရေး</h3>
+                    <p>နေကြာပန်းများ စိုက်ပျိုးခြင်းနှင့် စီးပွားရေးလုပ်ငန်း ဆိုင်ရာ စီမံခန့်ခွဲမှု။</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Flower University. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const faders = document.querySelectorAll('.fade-in');
+        
+        // Element ကို ဘယ်လောက်ရာခိုင်နှုန်း မြင်ရရင် Animation စလုပ်မလဲ သတ်မှတ်ခြင်း
+        const appearOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                // Scroll လုပ်လို့ မြင်ရတဲ့ နေရာရောက်လာရင် 'appear' ဆိုတဲ့ Class လေး ထည့်ပေးမယ်
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('appear');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, appearOptions);
+
+        faders.forEach(fader => {
+            appearOnScroll.observe(fader);
+        });
+    </script>
+
 </body>
 </html>
